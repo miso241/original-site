@@ -1,0 +1,110 @@
+@use "_mixin.scss" as m;
+@use "_variables.scss" as v;
+
+// reserve
+
+#inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3%;
+    // border: 1px solid red;
+}
+.title-logo2 img {
+    width: 30%;
+    padding: 25px;
+
+    @include m.mini-tab {
+        width: 40%;
+    }
+}
+
+#reserve {
+    text-align: center;
+}
+#reserve dt,
+#reserve dd {
+  display: inline-block;
+  vertical-align: middle;
+  margin-top: 20px;
+}
+
+#reserve dl div {
+    display: flex;
+    align-items: center;
+    padding-bottom: 6px;
+    border-bottom: 1px solid;
+}
+#reserve dt {
+    width: 30%;
+    font-size: 1rem;
+    text-align: left;
+    color: #674A41;
+
+
+    @include m.mini-tab {
+        font-size: 0.7rem;
+    }
+}
+#reserve dd {
+    width: 70%;
+    color: #674A41;
+}
+#reserve input {
+    width: 100%;
+    padding: 8px 0;
+    font-size: 1rem;
+    outline: none;
+    border: none;
+    background: transparent;
+}
+
+#reserve .message-box {
+    width: 100%;
+    border: 1px solid;
+    padding: 30px;
+}
+#reserve dl div:last-of-type {
+    border-bottom: none;
+    display: block;
+}
+
+#reserve dl div:last-of-type  textarea {
+    margin-top: 8px;
+    width: 100%;
+}
+#reserve .submit-btn {
+    position: relative;
+    display: inline-block;
+    margin: 80px 0;
+}
+#reserve .submit-btn input[type="submit"] {
+    position: relative;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    background: transparent;
+    color: #674A41;
+    padding: 30px 100px;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    z-index: 1;
+
+    @include m.mini-tab {
+        font-size: v.$font-size;
+    }
+}
+#reserve .submit-btn::before {
+    content :"";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(227, 158, 20, 0.6);
+    border-radius: 50px;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: all 0.4s ease;
+    z-index: 0;
+}
+#reserve .submit-btn:hover::before {
+    opacity: 1;
+    transform: scale(1);   
+}

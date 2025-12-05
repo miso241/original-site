@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="一人から泊まれるリトリートホテル">
+  <title>オリジナルサイト</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Megrim&family=Mynerve&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+
+<body>
+  <header>
+
+    <div class="fixed-actions">
+      <a class="reserve" href="reserve.html">RESERVE</a>
+
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <div id="mask"></div>
+
+
+
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="room.html">ROOM</a></li>
+        <li><a href="activity.html">ACTIVITY</a></li>
+        <li><a href="dining.html">DINING</a></li>
+        <li><a href="reserve.html">RESERVE</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="wrapper">
+    <div class="title-logo">
+      <a class="site-title" href="index.html"><img src="img/title-logo.png" alt="サイトタイトル"></a>
+      <p class="sub-title">静けさに、身をゆだねる</p>
+    </div>
+
+    <div class="mainvisual">
+      <img src="img/mainvisual.jpg" alt="メインビジュアル">
+    </div>
+
+    <!-- about -->
+    <section id="about">
+      <h1 class="page-title fadein">ABOUT</h1>
+      <span class="marker fadein">静かに、心をほどく場所</span>
+      <p class="tagline1 fadein">
+        Ruminiaは
+        日常から少し距離を置き、<br>
+        ひとりの時間を大切に過ごすための<br>
+        リトリートホテルです。<br>
+      </p>
+
+      <p class="tagline2 fadein">
+        やわらかな光と<br>
+        穏やかな空気に包まれながら、<br>
+        からだを養い、こころを癒す。
+      </p>
+    </section>
+
+
+    <section class="inner">
+      <div class="contents">
+        <img src="img/room.jpg" alt="部屋">
+        <div class="about-item"></div>
+        <div class="text-right">
+          <p class="page-name">room</p>
+          <p class="sentence">
+            養生のために<br>
+            整えられた<br>
+            特別な空間
+          </p>
+          <a href="room.html">view more</a>
+        </div>
+      </div>
+
+      <div class="contents">
+        <div class="about-item"></div>
+        <div class="text-left">
+          <p class="page-name">activity</p>
+          <p class="sentence">
+            自分と向き合える<br>
+            素敵な時間
+          </p>
+          <a href="activity.html">view more</a>
+        </div>
+        <img src="img/activity.jpg" alt="アクティビティ">
+      </div>
+
+      <div class="contents">
+        <img src="img/dining.jpg" alt="ご飯">
+        <div class="about-item"></div>
+        <div class="text-right">
+          <p class="page-name">dining</p>
+          <p class="sentence">
+            からだの中から<br>
+            整える
+          </p>
+          <a href="dining.html">view more</a>
+        </div>
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+    <div class="text">
+      <p class="tagline3">
+        誰かに合わせる必要もなく、<br>
+        ただ自分のリズムで過ごすこと。<br>
+        読書をしたり、<br>
+        眠ったり、<br>
+        窓辺で夕暮れを眺めたり。
+      </p>
+
+      <p class="tagline4">
+        そのすべてが、<br>
+        あなたにとって<br>
+        かけがえのない時間になりますように。
+      </p>
+    </div>
+  </main>
+
+
+  <footer>
+    <p class="footer">Ruminia</p>
+    <ul class="footer-item">
+      <li><a href="#about">about</a></li>
+      <li><a href="room.html">room</a></li>
+      <li><a href="activity.html">activity</a></li>
+      <li><a href="dining.html">dining</a></li>
+      <li><a href="reserve.html">reserve</a></li>
+    </ul>
+    <p class="copy">&copy;rito.rights reserved.</p>
+  </footer>
+
+
+ 
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+  <!-- slick（本体） -->
+  <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+  <!-- 自分のJS（slickを初期化するコード） -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

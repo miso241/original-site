@@ -1,0 +1,33 @@
+// dining
+#dining {
+    text-align: center;
+}
+
+.page-title {
+    margin: 40px 30px;
+}
+
+.dining-img img {
+    width: 90%;
+}
+
+.food-list {
+    display: flex;
+    margin-top: 30px;
+
+    img {
+        width: 90%;
+        margin-bottom: 70px;
+        transition: transform 0.4s ease, opacity 0.4s ease;
+
+        &:hover {
+            transform: scale(1.03);
+            opacity: 0.9;
+        }
+    }
+
+}
+
+.dining-text {
+    text-align: center;
+}

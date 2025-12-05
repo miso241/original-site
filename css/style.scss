@@ -1,0 +1,583 @@
+@charset "UTF-8";
+@use "page/_dining.scss";
+@use "_reserve.scss";
+@use "_room.scss";
+@use "_activity.scss";
+@use "_mixin.scss" as m;
+@use "_variables.scss" as v;
+
+
+
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+    display: block;
+}
+
+body {
+    background-color: v.$background-color;
+    font-family: v.$font-family;
+    font-weight: 400;
+    line-height: v.$line-height;
+    color: v.$color;
+}
+
+
+#wrapper {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px 3%;
+
+    @include m.mini-tab {
+        width: 100%;
+        padding-inline: 16px;
+    }
+
+}
+
+
+
+
+
+
+// reserveとハンバーガーメニュー固定
+
+
+.fixed-actions {
+    position: fixed;
+    top: 16px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 1000;
+
+    @include m.mini-tab {
+        right: -6px;
+    }
+
+
+
+
+
+    a {
+        color: #556B2F;
+        position: relative;
+
+        @include m.mini-tab {
+            font-size: 0.75rem;
+        }
+    }
+
+    a::after {
+        position: absolute;
+        content: "";
+        background-color: #556B2F;
+        height: 1px;
+        width: 100%;
+        bottom: -2px;
+        left: 0;
+        transition: .3s;
+    }
+
+    a:hover::after {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+}
+
+
+.hamburger {
+    width: 60px;
+    height: 60px;
+    // position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 30;
+    cursor: pointer;
+
+    span {
+        width: 30%;
+        height: 2px;
+        position: absolute;
+        // left: 25%;
+        background: #556B2F;
+        transition:
+            top .45s ease,
+            opacity .3s ease,
+            transform .65s ease;
+    }
+
+    &.open {
+        span {
+            background-color: #556B2F;
+        }
+
+        span:nth-child(1) {
+            top: 50%;
+            transform: rotate(-45deg);
+        }
+
+        span:nth-child(2) {
+            opacity: 0;
+        }
+
+        span:nth-child(3) {
+            top: 50%;
+            transform: rotate(45deg);
+        }
+    }
+}
+
+
+
+
+
+
+.hamburger span:nth-child(1) {
+    top: 36%;
+}
+
+.hamburger span:nth-child(2) {
+    top: 50%;
+}
+
+.hamburger span:nth-child(3) {
+    top: 64%;
+}
+
+
+.nav-menu {
+    position: fixed;
+    top: 50;
+    left: 0;
+    width: 300px;
+    height: 100vh;
+    padding: 30px 50px;
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+
+    &.open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    li {
+        line-height: 2;
+    }
+
+    a {
+        font-size: 40px;
+        color: #F7F6F0;
+        font-family: "Inter", sans-serif;
+        letter-spacing: 0.2rem;
+
+        @include m.mini-tab {
+            font-size: v.$font-size;
+            margin-bottom: 30px;
+        }
+    }
+}
+
+/* ===== マスク ===== */
+#mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #161616;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .5s;
+    z-index: 5;
+}
+
+#mask.open {
+    opacity: 0.8;
+    pointer-events: auto;
+}
+
+
+// メインビジュアルとlogo
+
+.mainvisual img {
+    width: 100%;
+}
+
+.title-logo {
+    position: relative;
+    padding-top: 180px;
+
+    @include m.mini-tab {
+        padding-top: 50px;
+    }
+}
+
+.site-title {
+    position: absolute;
+    top: 50%;
+    left: 40px;
+
+    img {
+        width: 500px;
+
+        @include m.mini-tab {
+            width: 50%;
+        }
+    }
+
+    @include m.mini-tab {
+        top: 70%;
+    }
+
+}
+
+
+
+
+.sub-title {
+    position: absolute;
+    left: 20%;
+    margin-top: 30px;
+    font-size: 1.5rem;
+    color: #3A2E2A;
+
+    @include m.mini-tab {
+        font-size: v.$font-size-sm;
+        margin-top: 8%;
+    }
+}
+
+// about
+
+#about {
+    text-align: center;
+    // border: 1px solid red;
+}
+
+.page-title {
+    font-family: "Megrim", cursive;
+    text-align: center;
+    font-weight: 400;
+    letter-spacing: 0.7rem;
+    color: #556B2F;
+    padding-top: 50px;
+    font-size: 6rem;
+
+    @include m.mini-tab {
+        font-size: v.$font-size-t;
+    }
+}
+/* @include m.mini-tab {
+    .page-title {
+        font-size: v.$font-size-t;
+    }
+} */
+
+
+.fadein {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease;
+}
+
+.fadein.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.marker {
+    --c: #c9d6b2;
+    /* 緑色（Figmaの色に合わせて） */
+    --h: 0.55em;
+    /* 帯の太さ（emで調整） */
+    --pad: .25em;
+    /* 左右にはみ出す量（マーカーっぽさ） */
+
+    display: inline;
+    background: linear-gradient(180deg,
+            transparent calc(100% - var(--h)),
+            var(--c) 0);
+
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+
+    font-size: 3rem;
+    letter-spacing: 0.2em;
+
+    @include m.tab {
+        font-size: v.$font-size-t;
+    }
+
+    @include m.mini-tab {
+        font-size: v.$font-size;
+    }
+}
+
+.tagline1 {
+    margin: 65px 0 65px 0;
+    line-height: 2;
+    font-size: 1.6rem;
+    letter-spacing: 0.3rem;
+
+    @include m.mini-tab {
+        font-size: v.$font-size-sm;
+    }
+}
+
+.tagline2 {
+    margin-top: 20px;
+    line-height: 2;
+    font-size: 1.6rem;
+    letter-spacing: 0.4rem;
+
+    @include m.mini-tab {
+        font-size: v.$font-size-sm;
+    }
+}
+
+.inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2%;
+    // border: 1px solid red;
+}
+
+.contents {
+    display: flex;
+    text-align: center;
+    padding-top: 200px;
+    position: relative;
+
+    @include m.tab {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    img {
+        width: 50%;
+        position: relative;
+        z-index: 1;
+
+        @include m.mini-tab {
+            width: 100%;
+        }
+
+    }
+
+    &:nth-of-type(2) {
+        .about-item {
+            left: 0px;
+            top: 50%;
+        }
+
+        @include m.mini-tab {
+            flex-direction: column-reverse;
+        }
+    }
+}
+
+.contents:nth-of-type(1) .text-right {
+    padding-top: 50px;
+    padding-inline: 45px;
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: -20px -40px;
+        top: 10%;
+        background-color: rgba(181, 208, 138, 0.4);
+        z-index: -1;
+    }
+
+
+}
+
+
+.contents:nth-of-type(2) .text-left {
+    padding-top: 50px;
+    padding-inline: 45px;
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: -20px -40px;
+        top: 10%;
+        background-color: rgba(181, 208, 138, 0.4);
+        z-index: -1;
+
+        
+
+        @include m.mini-tab {
+            padding-top: 30px;
+            // inset: -10px -20px;
+        }
+
+
+    }
+}
+
+
+
+.contents:nth-of-type(2) {
+    @include m.tab {
+        display: flex;
+        flex-direction: column-reverse;
+    }
+}
+
+.contents:nth-of-type(3) .text-right {
+    padding-top: 50px;
+    padding-inline: 45px;
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: -20px -40px;
+        top: 10%;
+        background-color: rgba(181, 208, 138, 0.4);
+        z-index: -1;
+    }
+}
+
+
+
+
+.contents:nth-of-type(2) .sentence {
+    padding-bottom: 50px;
+
+    @include m.mini-tab {
+        padding-bottom: 0;
+        font-size: 1rem;
+    }
+}
+
+.contents:nth-of-type(3) .sentence {
+    padding-bottom: 50px;
+
+    @include m.mini-tab {
+        margin-bottom: 0;
+    }
+}
+
+.page-name {
+    font-size: 1.6rem;
+    letter-spacing: 0.3rem;
+    margin-bottom: 50px;
+
+    @include m.mini-tab {
+        margin-bottom: 20px;
+    }
+
+}
+
+.sentence {
+    margin-bottom: 60px;
+    font-size: 1.75rem;
+    letter-spacing: 0.3rem;
+
+    @include m.mini-tab {
+        font-size: 1rem;
+    }
+}
+
+.text {
+    text-align: center;
+    margin-top: 100px;
+}
+
+.tagline3 {
+    line-height: 2;
+    font-size: 1rem;
+    letter-spacing: 0.4rem;
+
+    @include m.mini-tab {
+        font-size: v.$font-size-sm;
+    }
+
+}
+
+.tagline4 {
+    margin: 50px;
+    line-height: 2;
+    font-size: 1rem;
+    letter-spacing: 0.3rem;
+
+    @include m.mini-tab {
+        font-size: v.$font-size-sm;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+// footer
+
+footer {
+    background-color: #3A2E2A;
+    color: #F7F6F0;
+    text-align: center;
+    // margin-top: 80px;
+    padding: 10px;
+
+    .footer {
+        margin: 20px;
+        font-size: 1.75rem;
+    }
+}
+
+.footer-item {
+    display: flex;
+    justify-content: space-evenly;
+
+
+    li {
+        margin-bottom: 30px;
+
+    }
+
+    a {
+        color: #F7F6F0;
+        position: relative;
+    }
+
+    a::after {
+        position: absolute;
+        content: "";
+        background-color: #F7F6F0;
+        height: 1px;
+        width: 100%;
+        bottom: -4px;
+        left: 0;
+        transition: .3s;
+    }
+
+    a:hover::after {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+
+}
+
+.copy {
+    margin-top: 30px;
+    font-size: 0.75rem;
+}

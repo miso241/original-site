@@ -1,0 +1,50 @@
+@use "_mixin.scss" as m;
+@use "_variables.scss" as v;
+
+#room {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+}
+
+.slick-area {
+    margin: 0 auto;
+    padding: 0 auto;
+
+    img {
+        width: 100%;
+        display: block;
+        margin: 0 auto;
+        height: 500px;
+
+        @include m.mini-tab {
+            height: 40vh !important;
+            object-fit: cover;
+        }
+    }
+}
+
+
+
+.slick-nav {
+    margin-top: 30px;
+
+}
+
+.slider-prev,
+.slider-next {
+    padding: 0 50px 60px 50px;
+}
+
+.room-fream {
+    width: 90%;
+    max-width: 700px;
+    border: 2px solid #556B2F;
+    padding: 12px;
+}
+
+.room-text {
+    text-align: center;
+    margin-top: 50px;
+}
